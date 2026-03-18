@@ -9,7 +9,7 @@ pipeline {
 
         stage('Clone Code') {
             steps {
-                git 'https://github.com/anumandlashiva/devops-project7.git'
+                git 'https://github.com/Anumandlashiva-637/Project-7'
             }
         }
 
