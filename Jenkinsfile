@@ -13,6 +13,16 @@ pipeline {
             }
         }
 
+        // ✅ ADD THIS NEW STAGE
+        stage('Docker Login') {
+            steps {
+                withCredentials([usernamePassword(credentialsId: 'dockerhub', usernameVariable: 'USER', passwordVariable: 'PASS')]) {
+                    sh 'echo $PASS | docker login -u $USER --password-stdin'
+                }
+            }
+        }
+
+        // ✅ KEEP PUSH AFTER LOGIN
         stage('Push to DockerHub') {
             steps {
                 sh 'docker push $DOCKER_IMAGE'
