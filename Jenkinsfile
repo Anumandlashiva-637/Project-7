@@ -7,12 +7,6 @@ pipeline {
 
     stages {
 
-        stage('Clone Code') {
-            steps {
-                git 'https://github.com/Anumandlashiva-637/Project-7'
-            }
-        }
-
         stage('Build Docker Image') {
             steps {
                 sh 'docker build -t $DOCKER_IMAGE .'
@@ -31,6 +25,5 @@ pipeline {
                 sh 'kubectl apply -f service.yaml'
             }
         }
-
     }
 }
